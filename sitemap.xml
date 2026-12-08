@@ -451,10 +451,4 @@
     <xhtml:link rel="alternate" hreflang="fil" href="https://zacolabs.github.io/waky-landing/introduce/fil/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zacolabs.github.io/waky-landing/introduce/en/"/>
   </url>
-  <url>
-    <loc>https://zacolabs.github.io/waky-landing/still-breathing/</loc>
-  </url>
-  <url>
-    <loc>https://zacolabs.github.io/waky-landing/still-breathing/privacy/</loc>
-  </url>
 </urlset>

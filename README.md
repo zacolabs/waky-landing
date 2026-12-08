@@ -6,6 +6,8 @@ Zaco Labs 회사 소개는 도메인 맨 앞(https://zacolabs.github.io/, `zacol
 - 배포: GitHub Pages (`main` 브랜치 루트)
 - URL: https://zacolabs.github.io/waky-landing/
 
+같은 사이트에 Zaco Labs 게임 **Still Breathing**의 소개 페이지와 개인정보처리방침도 둔다 ([아래](#still-breathing)).
+
 ## 구조
 
 ```
@@ -18,6 +20,9 @@ Zaco Labs 회사 소개는 도메인 맨 앞(https://zacolabs.github.io/, `zacol
     screenshot/          → 스토어 원본 + 랜딩용으로 자른 app-*.webp
     og-image-*.png       → 공유 미리보기 이미지
 /store-assets/           → 스토어 등록용 feature graphic
+/still-breathing/        → Still Breathing 게임 소개 (한국어·영어 한 페이지)
+/still-breathing/privacy/ → Still Breathing 개인정보처리방침 (Google Play·App Store 등록용)
+/still-breathing/assets/ → 소개 페이지 그림·아이콘·공유 미리보기
 ```
 
 자산이 `introduce/zacolabs-assets/` 아래에 있는 것은 과거 경로다.
@@ -95,6 +100,16 @@ App Store    https://apps.apple.com/app/id6797402938
 대신 랜딩마다 아이폰 사파리의 스마트 앱 배너(`<meta name="apple-itunes-app" content="app-id=6797402938">`)가
 페이지 맨 위에 뜬다 — 앱이 없으면 [보기](App Store), 있으면 [열기](Waky)라 오류 창 없이 앱을 연다.
 사파리에서만 보이고(인앱 브라우저 · 크롬 · 안드로이드는 아니다), 닫으면 한동안 다시 뜨지 않는다.
+
+## Still Breathing
+
+게임 저장소는 `zombie_shooting` 이다. 이 폴더는 Waky 랜딩 생성기(`scripts/landing/build.py`)와 상관없는 손으로 쓴 HTML 이다.
+
+- **소개 페이지** `still-breathing/index.html` · 한국어와 영어를 한 파일에 담고 `lang` 속성으로 한쪽만 보인다. 언어는 `?lang=ko|en` → 직접 고른 언어(localStorage `sb-lang`) → 기기 언어 순으로 고르고, 한국어가 아니면 영어다. 문구를 고칠 때는 두 언어를 함께 고친다.
+- **스토어 버튼** · 아직 출시 전이라 “Google Play 출시 준비 중” 표시만 있다. 출시하면 두 군데(히어로, 마지막 안내)의 `.badge` 를 `https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting` 링크로 바꾼다.
+- **그림** `still-breathing/assets/` · 게임 저장소의 `assets/ui/` 원본(타이틀 거리, 워드마크, 장 그림, 앱 아이콘)을 webp 로 줄인 것이다. `play-*.webp` 는 Godot 로 미션 6·8·10 전투를 캡처한 화면이라, 스토어 스크린샷을 만들면 그것으로 바꾼다. `og-image-1200x630.jpg` 는 타이틀 거리 그림에 워드마크를 얹은 공유 미리보기다.
+- **개인정보처리방침** `still-breathing/privacy/index.html` · 한국어·영어 한 페이지. 게임에서 수집하는 것(Firebase Analytics 이벤트, Crashlytics 오류와 직전 이벤트 이름)이나 광고 ID 설정(Android·iOS 모두 수집 안 함)이 바뀌면 이 페이지와 시행일, Play Console 데이터 보안·App Store 개인정보 표시를 함께 고친다.
+- 두 페이지 모두 `sitemap.xml` 에 들어 있다.
 
 ## 검색엔진 등록 시 주의
 
